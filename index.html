@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kitchen</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kitchen">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#fbf5ec">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  html, body { margin: 0; height: 100%; background: #fbf5ec; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+  .wait { font: 20px -apple-system, sans-serif; color: #8a7b6e; text-align: center; padding-top: 40vh; }
+</style>
+</head>
+<body>
+<div class="wait">Kitchen…</div>
+<script>
+  // The Apps Script web app link (Deploy > Web app > URL, ends in /exec). Paste it here when deploying.
+  var EXEC_URL = 'https://script.google.com/macros/s/AKfycbwodVAkrOCb4iQtCNZ-qZAuh7_Ze6BoSWFb0TysdRswdZbR_lqTGfJCAl8WykFH7bwfEQ/exec';
+  // ?manager on this page opens the manager view (it still asks for the manager PIN).
+  var manager = /[?&]manager\b/.test(location.search);
+  var f = document.createElement('iframe');
+  f.src = EXEC_URL + (manager ? '?manager' : '');
+  f.allow = 'clipboard-write';
+  f.title = 'Kitchen';
+  document.body.appendChild(f);
+</script>
+</body>
+</html>
